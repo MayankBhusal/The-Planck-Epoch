@@ -1,0 +1,269 @@
+% GMAT GPS-like Constellation with Polar Coverage
+% 6 orbital planes x 4 satellites per plane = 24 satellites total
+% GPS-like parameters: 55 deg inclination, 500 km altitude (LEO)
+% Modified with additional polar plane for complete pole coverage
+
+%----------------------------------------
+%---------- ForceModels and Propagators
+%----------------------------------------
+
+Create ForceModel FM1;
+GMAT FM1.CentralBody = Earth;
+GMAT FM1.PointMasses = {Earth};
+
+Create Propagator Prop1;
+GMAT Prop1.FM = FM1;
+GMAT Prop1.Type = RungeKutta89;
+
+%----------------------------------------
+%---------- Subscribers (Plots)
+%----------------------------------------
+
+Create OrbitView OrbitView1;
+GMAT OrbitView1.ViewPointReference = Earth;
+GMAT OrbitView1.ViewDirection = Earth;
+
+Create GroundTrackPlot GroundTrackPlot1;
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft SatTemplate;
+GMAT SatTemplate.DateFormat = UTCGregorian;
+GMAT SatTemplate.Epoch = '29 Sep 2025 17:15:00.000';  % Updated to current time +0545
+GMAT SatTemplate.CoordinateSystem = EarthMJ2000Eq;
+GMAT SatTemplate.DisplayStateType = Keplerian;
+GMAT SatTemplate.SMA = 6878.137;  % LEO: 500 km alt + Earth radius
+GMAT SatTemplate.ECC = 0.01;
+GMAT SatTemplate.INC = 55;
+GMAT SatTemplate.AOP = 0;
+GMAT SatTemplate.TA = 0;
+
+% Create 32 satellites:
+% - 6 GPS-like planes (55 deg INC), 4 sats per plane = 24 satellites
+% - 2 Polar planes (90 deg INC), 4 sats per plane = 8 satellites for pole coverage
+% Planes spaced 60 deg apart in RAAN (0, 60, 120, 180, 240, 300) + 2 polar (0, 90)
+Create Spacecraft Sat1 Sat2 Sat3 Sat4 Sat5 Sat6 Sat7 Sat8 Sat9 Sat10 Sat11 Sat12 Sat13 Sat14 Sat15 Sat16 Sat17 Sat18 Sat19 Sat20 Sat21 Sat22 Sat23 Sat24 Sat25 Sat26 Sat27 Sat28 Sat29 Sat30 Sat31 Sat32;
+
+% Plane 1 (RAAN 0, INC 55)
+GMAT Sat1 = SatTemplate;
+GMAT Sat1.RAAN = 0;
+GMAT Sat1.INC = 55;
+GMAT Sat1.TA = 0;
+
+GMAT Sat2 = SatTemplate;
+GMAT Sat2.RAAN = 0;
+GMAT Sat2.INC = 55;
+GMAT Sat2.TA = 90;
+
+GMAT Sat3 = SatTemplate;
+GMAT Sat3.RAAN = 0;
+GMAT Sat3.INC = 55;
+GMAT Sat3.TA = 180;
+
+GMAT Sat4 = SatTemplate;
+GMAT Sat4.RAAN = 0;
+GMAT Sat4.INC = 55;
+GMAT Sat4.TA = 270;
+
+% Plane 2 (RAAN 60, INC 55)
+GMAT Sat5 = SatTemplate;
+GMAT Sat5.RAAN = 60;
+GMAT Sat5.INC = 55;
+GMAT Sat5.TA = 0;
+
+GMAT Sat6 = SatTemplate;
+GMAT Sat6.RAAN = 60;
+GMAT Sat6.INC = 55;
+GMAT Sat6.TA = 90;
+
+GMAT Sat7 = SatTemplate;
+GMAT Sat7.RAAN = 60;
+GMAT Sat7.INC = 55;
+GMAT Sat7.TA = 180;
+
+GMAT Sat8 = SatTemplate;
+GMAT Sat8.RAAN = 60;
+GMAT Sat8.INC = 55;
+GMAT Sat8.TA = 270;
+
+% Plane 3 (RAAN 120, INC 55)
+GMAT Sat9 = SatTemplate;
+GMAT Sat9.RAAN = 120;
+GMAT Sat9.INC = 55;
+GMAT Sat9.TA = 0;
+
+GMAT Sat10 = SatTemplate;
+GMAT Sat10.RAAN = 120;
+GMAT Sat10.INC = 55;
+GMAT Sat10.TA = 90;
+
+GMAT Sat11 = SatTemplate;
+GMAT Sat11.RAAN = 120;
+GMAT Sat11.INC = 55;
+GMAT Sat11.TA = 180;
+
+GMAT Sat12 = SatTemplate;
+GMAT Sat12.RAAN = 120;
+GMAT Sat12.INC = 55;
+GMAT Sat12.TA = 270;
+
+% Plane 4 (RAAN 180, INC 55)
+GMAT Sat13 = SatTemplate;
+GMAT Sat13.RAAN = 180;
+GMAT Sat13.INC = 55;
+GMAT Sat13.TA = 0;
+
+GMAT Sat14 = SatTemplate;
+GMAT Sat14.RAAN = 180;
+GMAT Sat14.INC = 55;
+GMAT Sat14.TA = 90;
+
+GMAT Sat15 = SatTemplate;
+GMAT Sat15.RAAN = 180;
+GMAT Sat15.INC = 55;
+GMAT Sat15.TA = 180;
+
+GMAT Sat16 = SatTemplate;
+GMAT Sat16.RAAN = 180;
+GMAT Sat16.INC = 55;
+GMAT Sat16.TA = 270;
+
+% Plane 5 (RAAN 240, INC 55)
+GMAT Sat17 = SatTemplate;
+GMAT Sat17.RAAN = 240;
+GMAT Sat17.INC = 55;
+GMAT Sat17.TA = 0;
+
+GMAT Sat18 = SatTemplate;
+GMAT Sat18.RAAN = 240;
+GMAT Sat18.INC = 55;
+GMAT Sat18.TA = 90;
+
+GMAT Sat19 = SatTemplate;
+GMAT Sat19.RAAN = 240;
+GMAT Sat19.INC = 55;
+GMAT Sat19.TA = 180;
+
+GMAT Sat20 = SatTemplate;
+GMAT Sat20.RAAN = 240;
+GMAT Sat20.INC = 55;
+GMAT Sat20.TA = 270;
+
+% Plane 6 (RAAN 300, INC 55)
+GMAT Sat21 = SatTemplate;
+GMAT Sat21.RAAN = 300;
+GMAT Sat21.INC = 55;
+GMAT Sat21.TA = 0;
+
+GMAT Sat22 = SatTemplate;
+GMAT Sat22.RAAN = 300;
+GMAT Sat22.INC = 55;
+GMAT Sat22.TA = 90;
+
+GMAT Sat23 = SatTemplate;
+GMAT Sat23.RAAN = 300;
+GMAT Sat23.INC = 55;
+GMAT Sat23.TA = 180;
+
+GMAT Sat24 = SatTemplate;
+GMAT Sat24.RAAN = 300;
+GMAT Sat24.INC = 55;
+GMAT Sat24.TA = 270;
+
+% Plane 7 (RAAN 0, INC 90 - POLAR for pole coverage)
+GMAT Sat25 = SatTemplate;
+GMAT Sat25.RAAN = 0;
+GMAT Sat25.INC = 90;
+GMAT Sat25.TA = 0;
+
+GMAT Sat26 = SatTemplate;
+GMAT Sat26.RAAN = 0;
+GMAT Sat26.INC = 90;
+GMAT Sat26.TA = 90;
+
+GMAT Sat27 = SatTemplate;
+GMAT Sat27.RAAN = 0;
+GMAT Sat27.INC = 90;
+GMAT Sat27.TA = 180;
+
+GMAT Sat28 = SatTemplate;
+GMAT Sat28.RAAN = 0;
+GMAT Sat28.INC = 90;
+GMAT Sat28.TA = 270;
+
+% Plane 8 (RAAN 90, INC 90 - POLAR for pole coverage)
+GMAT Sat29 = SatTemplate;
+GMAT Sat29.RAAN = 90;
+GMAT Sat29.INC = 90;
+GMAT Sat29.TA = 0;
+
+GMAT Sat30 = SatTemplate;
+GMAT Sat30.RAAN = 90;
+GMAT Sat30.INC = 90;
+GMAT Sat30.TA = 90;
+
+GMAT Sat31 = SatTemplate;
+GMAT Sat31.RAAN = 90;
+GMAT Sat31.INC = 90;
+GMAT Sat31.TA = 180;
+
+GMAT Sat32 = SatTemplate;
+GMAT Sat32.RAAN = 90;
+GMAT Sat32.INC = 90;
+GMAT Sat32.TA = 270;
+
+GMAT OrbitView1.Add = {Sat1, Sat2, Sat3, Sat4, Sat5, Sat6, Sat7, Sat8, Sat9, Sat10, Sat11, Sat12, Sat13, Sat14, Sat15, Sat16, Sat17, Sat18, Sat19, Sat20, Sat21, Sat22, Sat23, Sat24, Sat25, Sat26, Sat27, Sat28, Sat29, Sat30, Sat31, Sat32, Earth};
+GMAT OrbitView1.CoordinateSystem = EarthMJ2000Eq;
+GMAT OrbitView1.DrawObject = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true];
+GMAT GroundTrackPlot1.Add = {Sat1, Sat2, Sat3, Sat4, Sat5, Sat6, Sat7, Sat8, Sat9, Sat10, Sat11, Sat12, Sat13, Sat14, Sat15, Sat16, Sat17, Sat18, Sat19, Sat20, Sat21, Sat22, Sat23, Sat24, Sat25, Sat26, Sat27, Sat28, Sat29, Sat30, Sat31, Sat32};
+GMAT GroundTrackPlot1.DataCollectFrequency = 1;
+GMAT GroundTrackPlot1.UpdatePlotFrequency = 50;
+GMAT GroundTrackPlot1.NumPointsToRedraw = 0;
+GMAT GroundTrackPlot1.ShowPlot = true;
+GMAT GroundTrackPlot1.CentralBody = Earth;
+GMAT GroundTrackPlot1.TextureMap = 'ModifiedBlueMarble.jpg';
+
+% Altitude Plot
+Create XYPlot AltitudePlot;
+GMAT AltitudePlot.SolverIterations = Current;
+GMAT AltitudePlot.UpperLeft = [0, 0.5];
+GMAT AltitudePlot.Size = [0.5, 0.45];
+GMAT AltitudePlot.RelativeZOrder = 194;
+GMAT AltitudePlot.Maximized = false;
+GMAT AltitudePlot.XVariable = Sat1.ElapsedSecs;
+GMAT AltitudePlot.YVariables = {Sat1.Earth.Altitude, Sat2.Earth.Altitude, Sat3.Earth.Altitude, Sat4.Earth.Altitude};
+GMAT AltitudePlot.ShowGrid = true;
+GMAT AltitudePlot.ShowPlot = true;
+
+% Distance Between Satellites Plot
+Create XYPlot BaselinePlot;
+GMAT BaselinePlot.SolverIterations = Current;
+GMAT BaselinePlot.UpperLeft = [0.5, 0.5];
+GMAT BaselinePlot.Size = [0.5, 0.45];
+GMAT BaselinePlot.RelativeZOrder = 139;
+GMAT BaselinePlot.Maximized = false;
+GMAT BaselinePlot.XVariable = Sat1.ElapsedSecs;
+GMAT BaselinePlot.YVariables = {Sat1.Earth.RMAG, Sat2.Earth.RMAG};
+GMAT BaselinePlot.ShowGrid = true;
+GMAT BaselinePlot.ShowPlot = true;
+
+%----------------------------------------
+%---------- Arrays, Variables, Strings
+%----------------------------------------
+
+Create Variable ElapsedTime;
+GMAT ElapsedTime = 0;
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+
+% Propagate for 1 full orbit (approximately 1.5 hours for LEO orbit)
+While ElapsedTime < 5676
+   Propagate Prop1(Sat1, Sat2, Sat3, Sat4, Sat5, Sat6, Sat7, Sat8, Sat9, Sat10, Sat11, Sat12, Sat13, Sat14, Sat15, Sat16, Sat17, Sat18, Sat19, Sat20, Sat21, Sat22, Sat23, Sat24, Sat25, Sat26, Sat27, Sat28, Sat29, Sat30, Sat31, Sat32) {Sat1.ElapsedSecs = 60};
+   GMAT ElapsedTime = ElapsedTime + 60;
+EndWhile
